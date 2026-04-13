@@ -1,0 +1,40 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1.5rem;">Мои книги</h2>
+    
+    {% if books %}
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Год</th>
+                    <th>Жанр</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.year }}</td>
+                    <td>{{ book.get_genre_display }}</td>
+                    <td>
+                        <a href="{% url 'book_download' book.id %}" class="btn btn-success" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">Скачать</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="text-align: center; color: #666;">У вас пока нет книг. <a href="{% url 'book_add' %}">Добавьте первую книгу</a></p>
+    {% endif %}
+</div>
+{% endblock %}

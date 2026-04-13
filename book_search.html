@@ -1,0 +1,66 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #667eea; margin-bottom: 1.5rem;">🔍 Поиск книг</h2>
+    
+    <form method="get">
+        {% csrf_token %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div class="form-group">
+                <label>Название</label>
+                {{ form.title }}
+            </div>
+            <div class="form-group">
+                <label>Автор</label>
+                {{ form.author }}
+            </div>
+            <div class="form-group">
+                <label>Год от</label>
+                {{ form.year_from }}
+            </div>
+            <div class="form-group">
+                <label>Год до</label>
+                {{ form.year_to }}
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">🔍 Искать</button>
+        <a href="{% url 'book_search' %}" class="btn btn-info">🔄 Сбросить</a>
+    </form>
+</div>
+
+{% if books %}
+<div class="card">
+    <h3 style="margin-bottom: 1rem;">Результаты поиска ({{ books.count }} книг)</h3>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Год</th>
+                    <th>Жанр</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.year }}</td>
+                    <td>{{ book.get_genre_display }}</td>
+                    <td>
+                        <a href="{% url 'book_download' book.id %}" class="btn btn-success" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">Скачать</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

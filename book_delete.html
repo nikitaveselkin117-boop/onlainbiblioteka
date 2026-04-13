@@ -1,0 +1,44 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2 style="color: #e53e3e; margin-bottom: 1.5rem;">🗑️ Удаление книги</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Способ удаления:</label>
+            <div style="margin-top: 0.5rem;">
+                {% for radio in form.delete_by %}
+                <label style="margin-right: 1rem;">
+                    {{ radio.tag }} {{ radio.choice_label }}
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="id_book_id">ID книги</label>
+            {{ form.book_id }}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_book_title">Название книги</label>
+            {{ form.book_title }}
+        </div>
+        
+        {% if form.non_field_errors %}
+        <div class="alert alert-error">
+            {{ form.non_field_errors.0 }}
+        </div>
+        {% endif %}
+        
+        <button type="submit" class="btn btn-danger" style="width: 100%;" onclick="return confirm('Вы уверены, что хотите удалить эту книгу?')">Удалить книгу</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1rem; color: #666;">
+        Внимание: Удаление невозможно отменить!
+    </p>
+</div>
+{% endblock %}

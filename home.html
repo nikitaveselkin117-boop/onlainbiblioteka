@@ -1,0 +1,21 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1 style="margin-bottom: 1rem;">Добро пожаловать в Онлайн библиотеку!</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 2rem;">Здесь вы можете управлять своей коллекцией книг</p>
+    <div style="font-size: 2rem; font-weight: bold;">{{ book_count }}</div>
+            <div>книг в библиотеке</div>
+        </div>
+
+            <div style="font-size: 1.2rem; font-weight: bold;">{{ user.username }}</div>
+            <div>ваш профиль</div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 2rem; text-align: center;">
+        <a href="{% url 'book_add' %}" class="btn btn-primary" style="margin-right: 1rem;">Добавить книгу</a>
+        <a href="{% url 'book_list' %}" class="btn btn-info">Просмотреть все книги</a>
+    </div>
+</div>
+{% endblock %}
